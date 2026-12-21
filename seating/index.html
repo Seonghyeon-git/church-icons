@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<title>안디옥 성전 자리표</title>
+<meta name="apple-mobile-web-app-title" content="자리표">
+<meta name="theme-color" content="#14181f">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" href="icon-512.png">
+<style>
+  :root { --bg:#14181f; --fg:#f4efe4; --sub:#b9b2a3; --accent:#e2b663; --accent-fg:#14181f; }
+  * { box-sizing:border-box; }
+  html,body { margin:0; background:var(--bg); color:var(--fg);
+    font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif; }
+  main { max-width:420px; margin:0 auto; padding:calc(40px + env(safe-area-inset-top)) 24px 40px; text-align:center; }
+  img.logo { width:96px; height:96px; border-radius:22px; box-shadow:0 6px 20px rgba(0,0,0,.35); }
+  h1 { font-size:24px; margin:18px 0 6px; }
+  p { color:var(--sub); line-height:1.6; margin:8px 0; }
+  a.btn { display:block; min-height:52px; line-height:52px; margin:24px 0 8px; border-radius:14px;
+    background:var(--accent); color:var(--accent-fg); font-size:18px; font-weight:700; text-decoration:none; }
+  ol { text-align:left; color:var(--fg); line-height:1.8; padding-left:22px; margin:12px 0 0; }
+  .card { background:rgba(255,255,255,.06); border-radius:14px; padding:16px 18px; margin-top:24px; text-align:left; }
+  .card h2 { font-size:16px; margin:0; }
+  [hidden] { display:none !important; }
+</style>
+</head>
+<body>
+<main>
+  <img class="logo" src="apple-touch-icon.png" alt="">
+  <h1>안디옥 성전 자리표</h1>
+
+  <div id="opening" hidden>
+    <p>앱을 여는 중입니다…</p>
+    <a class="btn" id="openBtn2" href="#">열리지 않으면 여기를 누르세요</a>
+  </div>
+
+  <div id="welcome" hidden>
+    <a class="btn" id="openBtn" href="#">앱 열기</a>
+    <div class="card">
+      <h2>홈 화면에 아이콘 만들기 (아이폰)</h2>
+      <ol>
+        <li>사파리에서 이 화면을 연 채로</li>
+        <li>아래쪽 <b>공유 버튼</b>(네모에 위 화살표)을 누르고</li>
+        <li><b>홈 화면에 추가</b> → <b>추가</b>를 누르세요.</li>
+      </ol>
+      <p>다음부터는 홈 화면 아이콘을 누르면 바로 앱이 열립니다.<br>예전에 만든 아이콘은 길게 눌러 지워 주세요.</p>
+    </div>
+  </div>
+
+  <div id="bad" hidden>
+    <p>링크가 올바르지 않습니다.<br>리더에게 받은 링크로 다시 열어 주세요.</p>
+  </div>
+</main>
+<script>
+window.addEventListener('hashchange', function () { location.reload(); });
+(function () {
+  // 앱 주소(배포 ID)는 이 파일에 적지 않는다. 링크의 # 뒤에만 있다.
+  // # 뒤는 서버로 전송되지 않으므로 공개 저장소·공개 페이지에 주소가 남지 않는다.
+  var id = decodeURIComponent((location.hash || '').slice(1));
+  var show = function (elId) { document.getElementById(elId).hidden = false; };
+  if (!/^[A-Za-z0-9_-]{20,200}$/.test(id)) { show('bad'); return; }
+
+  var appUrl = 'https://script.google.com/macros/s/' + id + '/exec';
+  document.getElementById('openBtn').href = appUrl;
+  document.getElementById('openBtn2').href = appUrl;
+
+  var params = new URLSearchParams(location.search);
+  var fromHome = params.get('home') === '1' ||
+    window.navigator.standalone === true ||
+    (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches);
+
+  if (fromHome) {
+    // 홈 화면 아이콘으로 열었을 때: 바로 앱으로 넘긴다.
+    show('opening');
+    location.replace(appUrl);
+    return;
+  }
+
+  // 처음 링크로 들어왔을 때: 안내를 보여 주고,
+  // 홈 화면에 추가하면 저장될 주소에 home=1 표시를 붙여 둔다.
+  show('welcome');
+  try { history.replaceState(null, '', location.pathname + '?home=1' + location.hash); } catch (e) {}
+})();
+</script>
+</body>
+</html>
