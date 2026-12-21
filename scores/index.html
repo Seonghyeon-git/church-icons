@@ -44,7 +44,7 @@
       <ol>
         <li>사파리에서 이 화면을 연 채로</li>
         <li>아래쪽 <b>공유 버튼</b>(네모에 위 화살표)을 누르고</li>
-        <li><b>홈 화면에 추가</b> → <b>추가</b>를 누르세요.</li>
+        <li><b>홈 화면에 추가</b>를 누르고, <b>웹 앱으로 열기</b>가 보이면 켜 둔 채 <b>추가</b>를 누르세요.</li>
       </ol>
       <p>다음부터는 홈 화면 아이콘을 누르면 바로 앱이 열립니다.<br>예전에 만든 아이콘은 길게 눌러 지워 주세요.</p>
     </div>
@@ -67,9 +67,7 @@ window.addEventListener('hashchange', function () { location.reload(); });
   document.getElementById('openBtn').href = appUrl;
   document.getElementById('openBtn2').href = appUrl;
 
-  var params = new URLSearchParams(location.search);
-  var fromHome = params.get('home') === '1' ||
-    window.navigator.standalone === true ||
+  var fromHome = window.navigator.standalone === true ||
     (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches);
 
   if (fromHome) {
@@ -79,10 +77,10 @@ window.addEventListener('hashchange', function () { location.reload(); });
     return;
   }
 
-  // 처음 링크로 들어왔을 때: 안내를 보여 주고,
-  // 홈 화면에 추가하면 저장될 주소에 home=1 표시를 붙여 둔다.
+  // 사파리에서 링크로 들어왔을 때: 넘기지 않고 안내만 보여 준다.
+  // (홈 화면에 추가할 때 아이폰이 이 페이지의 아이콘·이름을 읽어야 하므로
+  //  주소를 바꾸거나 앱으로 넘기지 않는다.)
   show('welcome');
-  try { history.replaceState(null, '', location.pathname + '?home=1' + location.hash); } catch (e) {}
 })();
 </script>
 </body>
