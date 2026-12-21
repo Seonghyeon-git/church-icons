@@ -21,7 +21,7 @@
 ## 처음 설정 (한 번만)
 
 1. 이 저장소 **Settings → Pages**
-2. **Source: Deploy from a branch**, **Branch: main / (root)** → **Save**
+2. **Source: Deploy from a branch**, **Branch:** 목록에 있는 브랜치 하나 / **(root)** → **Save**
 3. 1~2분 뒤 위 표의 주소가 열립니다.
 
 ## 쓰는 법
