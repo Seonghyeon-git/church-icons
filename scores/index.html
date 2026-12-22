@@ -28,17 +28,14 @@
   .card { background:var(--panel); border-radius:18px; box-shadow:0 1px 2px rgba(25,31,40,.05),0 4px 14px rgba(25,31,40,.05); padding:16px 18px; margin-top:24px; text-align:left; }
   .card h2 { font-size:16px; margin:0; }
   [hidden] { display:none !important; }
+  iframe.app { position:fixed; left:0; right:0; top:env(safe-area-inset-top); width:100%; border:0;
+    height:calc(100% - env(safe-area-inset-top) - env(safe-area-inset-bottom)); }
 </style>
 </head>
 <body>
-<main>
+<main id="guide" hidden>
   <img class="logo" src="apple-touch-icon.png" alt="">
   <h1>찬양팀 악보함</h1>
-
-  <div id="opening" hidden>
-    <p>앱을 여는 중입니다…</p>
-    <a class="btn" id="openBtn2" href="#">열리지 않으면 여기를 누르세요</a>
-  </div>
 
   <div id="welcome" hidden>
     <a class="btn" id="openBtn" href="#">앱 열기</a>
@@ -63,20 +60,29 @@ window.addEventListener('hashchange', function () { location.reload(); });
   // 앱 주소(배포 ID)는 이 파일에 적지 않는다. 링크의 # 뒤에만 있다.
   // # 뒤는 서버로 전송되지 않으므로 공개 저장소·공개 페이지에 주소가 남지 않는다.
   var id = decodeURIComponent((location.hash || '').slice(1));
-  var show = function (elId) { document.getElementById(elId).hidden = false; };
+  var show = function (elId) {
+    document.getElementById('guide').hidden = false;
+    document.getElementById(elId).hidden = false;
+  };
   if (!/^[A-Za-z0-9_-]{20,200}$/.test(id)) { show('bad'); return; }
 
   var appUrl = 'https://script.google.com/macros/s/' + id + '/exec';
   document.getElementById('openBtn').href = appUrl;
-  document.getElementById('openBtn2').href = appUrl;
 
   var fromHome = window.navigator.standalone === true ||
     (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches);
 
   if (fromHome) {
-    // 홈 화면 아이콘으로 열었을 때: 바로 앱으로 넘긴다.
-    show('opening');
-    location.replace(appUrl);
+    // 홈 화면 아이콘으로 열었을 때: 안내 없이 이 페이지 안에 앱을 꽉 채워 띄운다.
+    // 앱으로 넘기지 않으므로 위쪽 구글 주소 막대와 구글 안내 문구가 나오지 않는다.
+    // 앱의 Code.gs에 setXFrameOptionsMode(ALLOWALL)이 배포돼 있어야 열린다.
+    var frame = document.createElement('iframe');
+    frame.className = 'app';
+    frame.title = document.title;
+    // 앱 안에서 카톡으로 보내기(공유창)와 글 복사가 되게 한다.
+    frame.allow = 'web-share *; clipboard-write *';
+    frame.src = appUrl;
+    document.body.appendChild(frame);
     return;
   }
 
